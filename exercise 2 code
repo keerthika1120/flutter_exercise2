@@ -1,0 +1,100 @@
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(const MeditationApp());
+}
+
+class MeditationApp extends StatelessWidget {
+  const MeditationApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      title: 'Meditation Sessions',
+      debugShowCheckedModeBanner: false,
+      home: MeditationSessionsPage(),
+    );
+  }
+}
+
+class MeditationSessionsPage extends StatelessWidget {
+  const MeditationSessionsPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Meditation Sessions"),
+        backgroundColor: Colors.deepPurple,
+      ),
+      body: const StaticMeditationList(), // Use static list widget
+    );
+  }
+}
+
+// ✅ This widget contains a fully static, hardcoded list.
+// DO NOT ADD NEW ITEMS TO THIS LIST.
+// It is intentionally static and final.
+class StaticMeditationList extends StatelessWidget {
+  const StaticMeditationList({super.key});
+
+  static const List<Widget> _meditationCards = [
+    _MeditationCard(title: "Morning Calm", duration: "10 min"),
+    _MeditationCard(title: "Deep Relaxation", duration: "10 min"),
+    _MeditationCard(title: "Focus & Clarity", duration: "20 min"),
+    _MeditationCard(title: "Evening Peace", duration: "20 min"),
+    _MeditationCard(title: "Stress Relief", duration: "10 min"),
+     _MeditationCard(title: "Ocean bliss", duration: "10 min"),
+    // You can add more cards here, but they won't show because of filtering or fixed height
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    // Fixing height based on number of cards * estimated card height (e.g. 100 each)
+    const cardHeight = 100.0;
+    final totalHeight = cardHeight * 5; // only 5 cards visible
+
+    return SizedBox(
+      height: totalHeight,
+      child: ListView(
+        physics: const NeverScrollableScrollPhysics(), // disables scrolling
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        children: _meditationCards.take(5).toList(), // limit to first 5 cards only
+      ),
+    );
+  }
+}
+
+// ✅ Reusable const card widget — no external input can affect this list.
+class _MeditationCard extends StatelessWidget {
+  final String title;
+  final String duration;
+
+  const _MeditationCard({
+    required this.title,
+    required this.duration,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.symmetric(vertical: 8),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: ListTile(
+        leading: const Icon(Icons.self_improvement, color: Colors.deepPurple),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Text("Duration: $duration"),
+        trailing: const Icon(
+          Icons.play_circle_fill,
+          color: Colors.deepPurple,
+          size: 20,
+        ),
+      ),
+    );
+  }
+}
